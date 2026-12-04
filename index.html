@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#CFEFFF">
+<title>Juego de Toby</title>
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Toby">
+</head>
+<body>
+<div class="app">
+  <button class="parent" id="parent" hidden aria-label="Zona para papá o mamá">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.15 9.43L22.26 9.75L22.26 14.25L19.15 14.57A7.6 7.6 0 0 1 18.88 15.24L18.88 15.24L20.84 17.66L17.66 20.84L15.24 18.88A7.6 7.6 0 0 1 14.57 19.15L14.57 19.15L14.25 22.26L9.75 22.26L9.43 19.15A7.6 7.6 0 0 1 8.76 18.88L8.76 18.88L6.34 20.84L3.16 17.66L5.12 15.24A7.6 7.6 0 0 1 4.85 14.57L4.85 14.57L1.74 14.25L1.74 9.75L4.85 9.43A7.6 7.6 0 0 1 5.12 8.76L5.12 8.76L3.16 6.34L6.34 3.16L8.76 5.12A7.6 7.6 0 0 1 9.43 4.85L9.43 4.85L9.75 1.74L14.25 1.74L14.57 4.85A7.6 7.6 0 0 1 15.24 5.12L15.24 5.12L17.66 3.16L20.84 6.34L18.88 8.76A7.6 7.6 0 0 1 19.15 9.43ZM15.2 12a3.2 3.2 0 1 0-6.4 0a3.2 3.2 0 1 0 6.4 0Z" fill="#5E5873" fill-rule="evenodd"/></svg>
+  </button>
+
+  <!-- Configuración inicial: la única pantalla con texto, para el adulto -->
+  <section class="screen center" id="s-setup" hidden>
+    <div class="sheet setup" id="setup"></div>
+  </section>
+
+  <section class="screen center" id="s-start" hidden>
+    <svg class="toby toby-xl" data-toby viewBox="0 0 200 240" aria-label="Toby, el perrito"></svg>
+    <button class="big round" id="play" aria-label="Jugar"><svg viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z" fill="#fff"/></svg></button>
+  </section>
+
+  <section class="screen" id="s-home" hidden>
+    <div class="head">
+      <svg class="toby" data-toby viewBox="0 0 200 240" aria-label="Toby"></svg>
+      <button class="bubble" aria-label="Escuchar otra vez"></button>
+    </div>
+    <div class="temas" id="temas"></div>
+  </section>
+
+  <section class="screen" id="s-map" hidden>
+    <div class="head">
+      <button class="icon" id="map-home" aria-label="Volver a los temas"></button>
+      <svg class="toby" data-toby viewBox="0 0 200 240" aria-label="Toby"></svg>
+      <button class="bubble" aria-label="Escuchar otra vez"></button>
+      <span class="tema-badge" id="map-badge" aria-hidden="true"></span>
+    </div>
+    <div class="path" id="path"></div>
+    <div class="album" id="album"></div>
+  </section>
+
+  <section class="screen" id="s-game" hidden>
+    <div class="bar">
+      <button class="icon" id="game-back" aria-label="Volver al mapa"></button>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="talk">
+      <svg class="toby" data-toby data-base="atento" id="game-toby" viewBox="0 0 200 240" aria-label="Toby"></svg>
+      <button class="bubble" aria-label="Escuchar otra vez"></button>
+      <span class="helper" id="helper" hidden></span>
+    </div>
+    <div class="options" id="options"></div>
+  </section>
+
+  <section class="screen center" id="s-result" hidden>
+    <svg class="toby toby-xl" data-toby data-base="fiesta" viewBox="0 0 200 240" aria-label="Toby feliz"></svg>
+    <div class="result-stars" id="r-stars"></div>
+    <div class="prize" id="r-prize"></div>
+    <div class="row" id="r-btns"></div>
+  </section>
+</div>
+
+<div class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="panel-title"><div class="sheet" id="sheet"></div></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
