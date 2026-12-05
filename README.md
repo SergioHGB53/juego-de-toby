@@ -48,3 +48,9 @@ tools/empaquetar.mjs  arma dist/toby.html para publicar
 - Progreso solo en el dispositivo (`localStorage`, clave `toby-v2`).
 - Zona de padres: engranaje arriba a la derecha → tocar el número escrito en palabras.
 - Dentro de la app de Claude en Android no hay voz; usar Chrome (Android) o Safari (iPad/iPhone).
+
+## App Android (APK)
+`android/` es el proyecto Android generado con [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap) (Trusted Web Activity): la app abre https://sergiohgb53.github.io/juego-de-toby/ a pantalla completa usando el Chrome del teléfono, así que la voz y el modo sin internet funcionan igual que en la web.
+- Paquete: `io.github.sergiohgb53.juegodetoby`. Configuración en `android/twa-manifest.json`.
+- La llave de firma **no** está en el repositorio. La verificación del dominio está en https://sergiohgb53.github.io/.well-known/assetlinks.json (repo `sergiohgb53.github.io`).
+- Los cambios del juego no requieren un APK nuevo: la app siempre carga la versión publicada.
