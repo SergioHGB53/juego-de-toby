@@ -41,7 +41,7 @@ registrarTipo('memoria', (G, api) => {
       return;
     }
     const a = abierta; abierta = null; bloqueo = true;
-    if (a.dataset.el === el) {
+    if (a.dataset.el === String(el)) {
       encontradas++; seguidos = 0;
       setTimeout(() => { if (G.t !== t) return; a.classList.add('par'); b.classList.add('par'); SFX.brillo(); mascotaGesto('gamora', 'feliz', 1100); }, 250);
       if (encontradas === pares) { api.acierto(b, `${L.pareja(el)} ¡Encontraste todas las parejas!`, L.clave ? L.clave(el) : 'memoria', fallos <= pares); return; }
