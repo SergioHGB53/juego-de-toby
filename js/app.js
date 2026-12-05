@@ -152,3 +152,14 @@ if ('serviceWorker' in navigator && document.querySelector('link[rel="manifest"]
     }).catch(() => {});
   });
 }
+
+/* ---------- Botón «atrás» del teléfono ---------- */
+// Juego → mapa → temas; desde los temas, el teléfono sale de la app como siempre.
+history.pushState({toby: 1}, '');
+addEventListener('popstate', () => {
+  if (!$('#panel').hidden) { history.pushState({toby: 1}, ''); return; }
+  if (actual === 's-game' || actual === 's-result') { callar(); abrirMapa(temaActual, false); }
+  else if (actual === 's-map') abrirInicio(false);
+  else return history.back();
+  history.pushState({toby: 1}, '');
+});

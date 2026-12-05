@@ -451,3 +451,6 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 .duenio.hint{box-shadow:0 0 0 6px var(--star);animation:hint 1s ease-in-out infinite}
 .cosa.grande{width:clamp(76px,21vw,128px)}
 .cosa.pequeno{width:clamp(36px,9vw,58px)}
+
+/* En el mapa, la fila de arriba (con el botón para volver a los temas) queda fija al bajar. */
+#s-map .head{position:sticky;top:0;z-index:3;background:linear-gradient(var(--sky) 80%,rgba(207,239,255,0));padding-bottom:6px}
