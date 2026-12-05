@@ -133,3 +133,25 @@ export const tarro = c => `<svg viewBox="0 0 100 100"><path d="M16 30h68l-7 62H2
 export const LOCOMOTORA = `<svg viewBox="0 0 130 110"><rect x="6" y="20" width="52" height="62" rx="6" fill="#E5262A" stroke="#A3161A" stroke-width="3"/><rect x="2" y="14" width="60" height="10" rx="4" fill="#2E2A33"/><rect x="56" y="44" width="62" height="38" rx="8" fill="#1F6FE5" stroke="#1449A0" stroke-width="3"/><rect x="92" y="20" width="14" height="26" rx="3" fill="#2E2A33"/><ellipse cx="99" cy="18" rx="12" ry="5" fill="#2E2A33"/><path d="M118 70l10 12h-10z" fill="#FFD21F" stroke="#C79A00" stroke-width="2"/><circle cx="112" cy="58" r="6" fill="#FFD21F" stroke="#C79A00" stroke-width="2"/><rect x="0" y="80" width="124" height="8" rx="3" fill="#2E2A33"/>${[24, 62, 98].map(x => `<circle cx="${x}" cy="92" r="13" fill="#2E2A33"/><circle cx="${x}" cy="92" r="5" fill="#9EA3AA"/>`).join('')}</svg>`;
 // Vagón abierto (la carga va encima), 100×50.
 export const VAGON = c => `<svg viewBox="0 0 100 50"><rect x="4" y="2" width="92" height="28" rx="5" fill="${c.hex}" stroke="${c.dark}" stroke-width="3"/><path d="M14 12h72" stroke="#fff" stroke-width="4" opacity=".35" stroke-linecap="round"/><rect x="-6" y="18" width="12" height="5" fill="#2E2A33"/>${[24, 76].map(x => `<circle cx="${x}" cy="36" r="11" fill="#2E2A33"/><circle cx="${x}" cy="36" r="4" fill="#9EA3AA"/>`).join('')}</svg>`;
+
+/* ---------- Comparaciones ---------- */
+// Un dibujo achicado dentro del cuadro de 100×100, apoyado abajo (s = porcentaje del tamaño).
+export const escalado = (svg, s) => `<svg viewBox="0 0 100 100">${anidar(svg, (100 - s) / 2, 100 - s, s, s)}</svg>`;
+
+// Gusano de n anillos (más anillos = más largo), de izquierda a derecha.
+export const gusano = (n, c) => {
+  const x0 = 50 - (27 + n * 12) / 2 + 2, cuerpo = Array.from({length: n}, (_, i) => `<circle cx="${x0 + 8 + i * 12}" cy="${64 - (i % 2) * 4}" r="10" fill="${c.hex}" stroke="${c.dark}" stroke-width="2.5"/>`).join('');
+  const hx = x0 + 8 + n * 12 + 4;
+  return `<svg viewBox="0 0 100 100">${cuerpo}<circle cx="${hx}" cy="56" r="13" fill="${c.hex}" stroke="${c.dark}" stroke-width="2.5"/><circle cx="${hx + 3}" cy="52" r="3.4" fill="#2A1B12"/><circle cx="${hx + 4}" cy="51" r="1.1" fill="#fff"/><path d="M${hx + 1} 61q4 3 8 0" stroke="#2A1B12" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M${hx - 3} 44l-3-8M${hx + 4} 43l2-8" stroke="${c.dark}" stroke-width="2.5" stroke-linecap="round"/><circle cx="${hx - 6}" cy="35" r="3" fill="${c.dark}"/><circle cx="${hx + 6}" cy="34" r="3" fill="${c.dark}"/></svg>`;
+};
+
+// Torre de n bloques de colores (más bloques = más alta).
+const BLOQUES = ['rojo', 'azul', 'amarillo', 'verde', 'naranja', 'morado'];
+export const torre = n => `<svg viewBox="0 0 100 100"><path d="M18 97h64" stroke="#9C8F7A" stroke-width="3" stroke-linecap="round"/>${Array.from({length: n}, (_, i) => { const c = C[BLOQUES[i % 6]]; return `<rect x="34" y="${83 - i * 14}" width="32" height="14" rx="2.5" fill="${c.hex}" stroke="${c.dark}" stroke-width="2.5"/>`; }).join('')}</svg>`;
+
+// Vaso lleno de jugo o vacío.
+export const vaso = lleno => `<svg viewBox="0 0 100 100">${lleno ? '<path d="M30.4 26h39.2l-5.2 64h-28.8z" fill="#FF9B2E"/><ellipse cx="50" cy="26" rx="19.6" ry="3.5" fill="#FFC06B"/>' : ''}<path d="M28 16h44l-6 76H34z" fill="${lleno ? 'none' : '#EAF6FF'}" fill-opacity=".6" stroke="#8FB7D6" stroke-width="3.5" stroke-linejoin="round"/><path d="M36 24l3 58" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg>`;
+
+/* ---------- Memoria ---------- */
+// Reverso de las cartas: una huella de perrito.
+export const HUELLA = `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="64" rx="20" ry="17" fill="#fff" opacity=".9"/><ellipse cx="26" cy="42" rx="8" ry="10" fill="#fff" opacity=".9"/><ellipse cx="41" cy="30" rx="8" ry="10.5" fill="#fff" opacity=".9"/><ellipse cx="59" cy="30" rx="8" ry="10.5" fill="#fff" opacity=".9"/><ellipse cx="74" cy="42" rx="8" ry="10" fill="#fff" opacity=".9"/></svg>`;

@@ -18,6 +18,8 @@ import './motor/tipos/globos.js';
 import './motor/tipos/esconder.js';
 import './motor/tipos/pintar.js';
 import './motor/tipos/tren.js';
+import './motor/tipos/memoria.js';
+import './motor/tipos/repartir.js';
 import {formularioPerfil, puertaAdultos, zonaPadres, avisoSinVoz} from './motor/padres.js';
 import {TEMAS} from './temas/index.js';
 
