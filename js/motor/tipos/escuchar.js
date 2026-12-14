@@ -5,7 +5,7 @@
 // Datos: elementos, dibujar(el), pregunta(el) → lo que pregunta Toby, respuestas(el) → palabras que valen,
 // confirmar(el) → frase del acierto, decirla(el) → la respuesta corta («tres»), clave(el);
 // y para jugar tocando: nombre(el), pedir(el), rondas (cuántas opciones).
-import {$} from '../util.js';
+import {$, sesion} from '../util.js';
 import {registrarTipo, tipo} from '../juego.js';
 import {SFX} from '../sonidos.js';
 import {mascotaGesto} from '../toby.js';
@@ -46,7 +46,8 @@ registrarTipo('escuchar', (G, api) => {
   box.append(fig, mic);
   const otras = L.elementos.filter(e => e !== meta);
   let intentos = 0, ocupado = false, ayuda = false;
-  const vigente = () => G.t === t;
+  // Sigue siendo esta ronda y el niño no salió del juego.
+  const vigente = () => G.t === t && sesion.actual() === t;
 
   async function turno() {
     if (ocupado || !vigente()) return;
