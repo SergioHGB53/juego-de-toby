@@ -1,6 +1,6 @@
 // Pantallas para adultos (con texto): configuración del perfil, pregunta para adultos y zona de papá o mamá.
 import {$, esc, enPalabras, edadEnMeses, edadTexto, tramoDeEdad, TRAMOS, shuffle, sesion} from './util.js';
-import {P, guardar, guardarPerfil, datosTema, borrarProgreso, borrarTodo, tramo, edadMeses, desbloqueado} from './progreso.js';
+import {P, guardar, guardarPerfil, datosTema, borrarProgreso, borrarNino, agregarNino, cambiarNino, tramo, edadMeses, desbloqueado} from './progreso.js';
 import {decir, callar, listaVoces, vozActual, cargarVoces, tieneSintesis} from './voz.js';
 import {actx} from './sonidos.js';
 
@@ -31,13 +31,14 @@ function conectarVoz(root) {
 }
 
 // Formulario del perfil del niño. Se usa en la configuración inicial y al editar desde la zona de padres.
-export function formularioPerfil(root, {titulo, texto, boton, alGuardar, alCancelar}) {
-  const p = P.perfil || {};
+// nuevo: true → perfil en blanco para otro niño (el actual y su avance quedan guardados aparte).
+export function formularioPerfil(root, {titulo, texto, boton, alGuardar, alCancelar, nuevo}) {
+  const p = nuevo ? {} : P.perfil || {};
   root.innerHTML = `<h2 id="panel-title">${titulo}</h2>${texto ? `<p>${texto}</p>` : ''}
   <form id="f-perfil" novalidate>
     <label for="f-nombre">Nombre del niño o niña<input id="f-nombre" type="text" maxlength="20" autocomplete="off" autocapitalize="words" value="${esc(p.nombre || '')}" placeholder="Por ejemplo: Mateo"></label>
     <details ${p.pronuncia ? 'open' : ''}><summary>¿Toby lo pronuncia mal?</summary>
-      <label for="f-pron">Escríbelo como suena (solo se usa para la voz)<input id="f-pron" type="text" maxlength="30" autocomplete="off" value="${esc(p.pronuncia || '')}" placeholder="Por ejemplo: Julyán"></label>
+      <label for="f-pron">Escríbelo como suena (solo se usa para la voz)<input id="f-pron" type="text" maxlength="30" autocomplete="off" value="${esc(p.pronuncia || '')}" placeholder="Por ejemplo: Matéo"></label>
     </details>
     <div class="btns"><button type="button" id="f-oir">🔊 Escuchar cómo lo dice Toby</button></div>
     <label for="f-genero">Toby le habla como a<select id="f-genero"><option value="o" ${p.genero !== 'a' ? 'selected' : ''}>un niño («eres muy bueno»)</option><option value="a" ${p.genero === 'a' ? 'selected' : ''}>una niña («eres muy buena»)</option></select></label>
@@ -67,7 +68,8 @@ export function formularioPerfil(root, {titulo, texto, boton, alGuardar, alCance
     if (!n) { err.textContent = 'Escribe el nombre del niño o niña.'; nom.focus(); return; }
     if (m == null) { err.textContent = 'Indica la fecha de nacimiento.'; fecha.focus(); return; }
     if (m < 24 || m > 120) { err.textContent = 'Revisa la fecha: el juego es para niños y niñas de 3 a 6 años.'; fecha.focus(); return; }
-    guardarPerfil({nombre: n, pronuncia: pron.value.trim(), genero: root.querySelector('#f-genero').value, nacimiento: fecha.value});
+    const perfil = {nombre: n, pronuncia: pron.value.trim(), genero: root.querySelector('#f-genero').value, nacimiento: fecha.value};
+    if (nuevo) agregarNino(perfil); else guardarPerfil(perfil);
     alGuardar();
   };
 }
@@ -108,16 +110,19 @@ export function zonaPadres({temas, alCerrar, alReiniciar, alJugar}) {
   }).join('');
   hoja.innerHTML = `<h2 id="panel-title">Zona para papá o mamá</h2><p>Todo se guarda solo en este dispositivo.</p>
   <h3>Perfil</h3><p><b style="color:var(--ink)">${esc(p.nombre)}</b> · ${edadTexto(m)} · nivel ${t.nombre} ${t.icono} (${t.edad})</p>
-  <div class="btns"><button id="z-perfil">Editar perfil</button></div>
+  <div class="btns"><button id="z-perfil">Editar perfil</button><button id="z-nuevo">Agregar otro niño o niña</button></div>
+  ${(P.otros || []).length ? `<p>Cambiar de jugador (cada uno tiene su propio avance):</p><div class="btns">${P.otros.map((o, i) => `<button class="z-cambiar" data-i="${i}">Jugar como ${esc(o.perfil.nombre)}</button>`).join('')}</div>` : ''}
   <h3>Niveles</h3><p>«Jugar» abre ese nivel directamente, aunque esté bloqueado, sin repetir los anteriores.</p>
   ${avance || '<p>Aún no hay avance.</p>'}
   <h3>Voz</h3>${camposVoz()}<div class="btns"><button id="z-probar">Probar voz</button></div>
-  <h3>Opciones</h3><div class="btns">${temas.some(T => T.niveles.length && datosTema(T.id).todo) ? '<button id="z-bloq">Volver a bloquear los niveles</button>' : '<button id="z-todo">Abrir todos los niveles en el mapa</button>'}<button id="z-borrar" class="warn">Borrar progreso</button><button id="z-reset" class="warn">Borrar todo y configurar de nuevo</button></div>
+  <h3>Opciones</h3><div class="btns">${temas.some(T => T.niveles.length && datosTema(T.id).todo) ? '<button id="z-bloq">Volver a bloquear los niveles</button>' : '<button id="z-todo">Abrir todos los niveles en el mapa</button>'}<button id="z-borrar" class="warn">Borrar progreso</button><button id="z-reset" class="warn">Borrar a ${esc(p.nombre)}</button></div>
   <div id="z-conf" hidden><p id="z-conf-t"></p><div class="btns"><button id="z-si" class="warn">Sí, borrar</button><button id="z-no">Cancelar</button></div></div>
   <div class="btns" style="margin-top:20px"><button id="z-cerrar" class="main">Volver al juego</button></div>`;
   panel.hidden = false; hoja.scrollTop = 0;
   conectarVoz(hoja);
-  const volver = () => zonaPadres({temas, alCerrar, alReiniciar});
+  const volver = () => zonaPadres({temas, alCerrar, alReiniciar, alJugar});
+  $('#z-nuevo').onclick = () => formularioPerfil(hoja, {titulo: 'Otro niño o niña', texto: `El avance de ${esc(p.nombre)} queda guardado. Pueden cambiar de jugador aquí mismo cuando quieran.`, boton: 'Guardar', alGuardar: volver, alCancelar: volver, nuevo: true});
+  hoja.querySelectorAll('.z-cambiar').forEach(b => b.onclick = () => { cambiarNino(+b.dataset.i); volver(); });
   $('#z-probar').onclick = () => { actx(); decir(`¡Hola, ${p.pronuncia || p.nombre}! Soy Toby. ¿Dónde está la pelota roja?`, {guardar: false}); };
   $('#z-perfil').onclick = () => formularioPerfil(hoja, {titulo: 'Editar perfil', boton: 'Guardar', alGuardar: volver, alCancelar: volver});
   const fijarTodo = v => { temas.forEach(T => { if (T.niveles.length) datosTema(T.id).todo = v; }); guardar(); volver(); };
@@ -127,7 +132,7 @@ export function zonaPadres({temas, alCerrar, alReiniciar, alJugar}) {
   let accion = null;
   const confirmar = (texto, f) => { accion = f; $('#z-conf-t').textContent = texto; $('#z-conf').hidden = false; $('#z-si').focus(); };
   $('#z-borrar').onclick = () => confirmar('Se borrarán estrellas, stickers y estadísticas. El perfil se mantiene.', () => { borrarProgreso(); volver(); });
-  $('#z-reset').onclick = () => confirmar('Se borrará todo, incluido el perfil, y el juego pedirá configurarlo de nuevo.', () => { borrarTodo(); panel.hidden = true; alCerrarPanel = null; alReiniciar(); });
+  $('#z-reset').onclick = () => confirmar(`Se borrará el perfil de ${p.nombre} con todo su avance. No se puede deshacer.`, () => { if (borrarNino()) return volver(); panel.hidden = true; alCerrarPanel = null; alReiniciar(); });
   $('#z-si').onclick = () => accion?.();
   $('#z-no').onclick = () => { $('#z-conf').hidden = true; };
   $('#z-cerrar').onclick = cerrarPanel; $('#z-cerrar').focus({preventScroll: true});

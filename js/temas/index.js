@@ -1,5 +1,5 @@
 // Catálogo de temas en el orden del inicio. Los que aún no tienen niveles aparecen «en preparación».
-import colores from './colores.js';
+// Colores quedó fuera del inicio (ya los aprendió); el archivo se mantiene por si se quiere volver a usar.
 import numeros from './numeros.js';
 import vocales from './vocales.js';
 import cantidad from './cantidad.js';
@@ -11,7 +11,6 @@ import memoria from './memoria.js';
 const pronto = (id, decir, tinte, tono, icono, nombre) => ({id, decir, tinte, tono, icono, nombre, niveles: []});
 
 export const TEMAS = [
-  colores,
   numeros,
   cantidad,
   secuencias,
