@@ -2,6 +2,7 @@
 import {pick, shuffle} from '../motor/util.js';
 import {comer, huevos, globos, esconder} from './juegos.js';
 import {C, DIBUJO, GALLINA, NUM, numeral, cuantos, grupo} from './comun.js';
+import {escucha, iconoEscucha, dichoNumero} from './escucha.js';
 
 // Nivel «elegir» de números escritos.
 function reconocer({id, titulo, tramo, numeros, rondas, sticker, hola}) {
@@ -72,6 +73,12 @@ export default {
   niveles: [
     reconocer({id: 'n123', titulo: 'Números 1, 2, 3', tramo: 1, numeros: [1, 2, 3], rondas: [2, 2, 3, 3, 3, 3], sticker: '🔢',
       hola: n => `¡Hola, ${n}! Hoy conoceremos los números. Mira.`}),
+    escucha({id: 'escucha-numeros', titulo: 'Toby escucha: números', tramo: 1, elementos: [1, 2, 3], rondas: [3, 3, 3, 3, 3], sticker: '🎤',
+      icono: iconoEscucha(numeral(3)),
+      hola: n => `${n}, ahora Toby quiere escucharte. Te muestro un número y tú me dices cuál es, ¡bien fuerte!`,
+      dibujar: k => numeral(k), pregunta: ['¿Qué número es este?', '¿Cómo se llama este número?', 'Dime, ¿qué número es?'],
+      respuestas: dichoNumero, confirmar: k => `Es el ${NUM[k]}.`, decirla: k => NUM[k],
+      nombre: k => `el ${NUM[k]}`, pedir: k => `Toca el ${NUM[k]}.`, clave: k => String(k)}),
     contar({id: 'cuenta-pelotas', titulo: 'Cuenta pelotas', tramo: 1, numeros: [1, 2, 3], objeto: DIBUJO.pelota(C.rojo), sust: 'pelota', plural: 'pelotas', g: 'f',
       rondas: [1, 1, 1, 1, 1], sticker: '⚽', icono: grupo(3, DIBUJO.pelota(C.rojo)),
       hola: n => `${n}, vamos a contar pelotas. Toca cada pelota y contamos juntos.`,

@@ -2,6 +2,7 @@
 import {pick, shuffle} from '../motor/util.js';
 import {comer, huevos, globos, esconder} from './juegos.js';
 import {C, DIBUJO, NUM, numeral, cuantos, grupo, PRIMARIOS, OVEJA, corral} from './comun.js';
+import {escucha, iconoEscucha, dichoNumero} from './escucha.js';
 
 const ITEM = {
   pelota: {sust: 'pelota', plural: 'pelotas', g: 'f', dibujo: c => DIBUJO.pelota(C[c])},
@@ -83,6 +84,12 @@ export default {
   niveles: [
     comparar({id: 'mas', titulo: '¿Dónde hay más?', tramo: 1, modo: 'mas', item: 'pelota', color: 'azul', rondas: [2, 2, 2, 2, 2, 2], sticker: '⬆️',
       hola: n => `${n}, vamos a mirar dónde hay más. Fíjate bien.`}),
+    escucha({id: 'escucha-cuantos', titulo: 'Toby escucha: ¿cuántos hay?', tramo: 1, elementos: [1, 2, 3, 4], rondas: [2, 3, 3, 3, 3], sticker: '🗣️',
+      icono: iconoEscucha(grupo(3, DIBUJO.pelota(C.azul))),
+      hola: n => `${n}, cuenta las pelotas con tu dedito y dime cuántas hay, ¡bien fuerte!`,
+      dibujar: k => grupo(k, DIBUJO.pelota(C.azul)), pregunta: ['¿Cuántas pelotas hay?', 'Cuéntalas y dime: ¿cuántas pelotas hay?'],
+      respuestas: dichoNumero, confirmar: k => k === 1 ? 'Hay una pelota.' : `Hay ${NUM[k]} pelotas.`, decirla: k => NUM[k],
+      nombre: k => k === 1 ? 'una pelota' : `${NUM[k]} pelotas`, pedir: k => k === 1 ? '¿Dónde hay una pelota?' : `¿Dónde hay ${NUM[k]} pelotas?`, clave: k => String(k)}),
     comparar({id: 'menos', titulo: '¿Dónde hay menos?', tramo: 1, modo: 'menos', item: 'pollito', rondas: [2, 2, 2, 2, 2, 2], sticker: '⬇️',
       hola: n => `${n}, ahora buscamos dónde hay menos pollitos.`}),
     dar({id: 'piedras-contadas', titulo: 'Piedras contadas', tramo: 1, numeros: [1, 2, 3], colores: PRIMARIOS, mezclar: false, rondas: [1, 1, 1, 1, 1], sticker: '🎯',

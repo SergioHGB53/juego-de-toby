@@ -18,6 +18,7 @@ import {confeti, estrellas, lluvia} from './fiesta.js';
 
 const TIPOS = {};
 export const registrarTipo = (nombre, armarRonda) => { TIPOS[nombre] = armarRonda; };
+export const tipo = nombre => TIPOS[nombre];
 
 let G = null, H = {};
 // H = {mostrar(id), resultado({tema, idx, estrellas, nuevo})}

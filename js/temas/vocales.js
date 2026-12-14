@@ -3,6 +3,7 @@ import {pick, shuffle} from '../motor/util.js';
 import {C, VOCALES, letra, numeral, TODOS_COLORES} from './comun.js';
 import {MASCOTAS} from '../motor/toby.js';
 import {globos} from './juegos.js';
+import {escucha, iconoEscucha, dichoNumero} from './escucha.js';
 
 // Palabras con su dibujo, para «¿con qué vocal empieza?».
 const PALABRAS = {
@@ -20,6 +21,8 @@ const PALABRAS = {
   aurora: {v: 'a', dice: 'Aurora', svg: `<svg class="toby" viewBox="0 0 200 240">${MASCOTAS.aurora.dibujo}</svg>`}
 };
 const DE = {a: 'avión', e: 'elefante', i: 'imán', o: 'oso', u: 'uva'};
+// Cómo puede escribir el reconocimiento de voz cada vocal dicha sola.
+const DICHO = {a: ['a', 'ah', 'ha', 'la a'], e: ['e', 'eh', 'he', 'la e'], i: ['i', 'y', 'hi', 'la i'], o: ['o', 'oh', 'ho', 'la o'], u: ['u', 'uh', 'hu', 'la u']};
 
 // Reconocer vocales («Toca la a»); intro presenta las nuevas.
 function reconocer({id, titulo, tramo, vocales, intro, rondas, sticker, hola}) {
@@ -97,6 +100,12 @@ export default {
       hola: n => `¡Hola, ${n}! Hoy conoceremos las vocales. Escucha bien.`}),
     reconocer({id: 'ou', titulo: 'Vocales O, U', tramo: 1, vocales: VOCALES, intro: ['o', 'u'], rondas: [3, 3, 3, 4, 4, 4], sticker: '🔤',
       hola: n => `${n}, te presento dos vocales más.`}),
+    escucha({id: 'escucha-vocales', titulo: 'Toby escucha: vocales', tramo: 1, elementos: VOCALES, rondas: [3, 3, 3, 3, 3], sticker: '🎙️',
+      icono: iconoEscucha(letra('a')),
+      hola: n => `${n}, te muestro una letra y tú me dices cuál es. ¡Toby te escucha!`,
+      dibujar: v => letra(v), pregunta: ['¿Qué letra es esta?', '¿Cómo se llama esta letra?', 'Dime, ¿qué letra es?'],
+      respuestas: v => DICHO[v], confirmar: v => `Es la ${v}. ${v.toUpperCase()}, como en ${DE[v]}.`, decirla: v => v,
+      nombre: v => `la letra ${v}`, pedir: v => `Toca la letra ${v}.`, clave: v => v}),
     globos({id: 'globos-letras', titulo: 'Globos con letras', tramo: 1, marca: 'vocal', elementos: VOCALES, colores: ['rojo', 'azul', 'verde', 'morado', 'naranja'], cantidades: [1, 2], lento: true, rondas: [1, 1, 1, 1, 1, 1], sticker: '🎈',
       hola: n => `${n}, los globos tienen letras. Revienta los que tienen la letra que te pida.`}),
     empieza({id: 'empieza', titulo: '¿Con qué empieza?', tramo: 2, palabras: Object.keys(PALABRAS), rondas: [2, 2, 3, 3, 3, 3, 3], sticker: '🐝', mascotas: ['aurora'],

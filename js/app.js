@@ -20,6 +20,7 @@ import './motor/tipos/pintar.js';
 import './motor/tipos/tren.js';
 import './motor/tipos/memoria.js';
 import './motor/tipos/repartir.js';
+import './motor/tipos/escuchar.js';
 import {formularioPerfil, puertaAdultos, zonaPadres, avisoSinVoz} from './motor/padres.js';
 import {TEMAS} from './temas/index.js';
 

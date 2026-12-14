@@ -1,6 +1,7 @@
 // Tema Figuras geométricas: reconocer figuras, pintarlas y mezclar figura + color + número («dos círculos rojos»).
 import {pick, shuffle} from '../motor/util.js';
 import {C, FIGURAS, figura, nombreFigura, grupo, cuantos, PRIMARIOS} from './comun.js';
+import {escucha, iconoEscucha, dichoNumero} from './escucha.js';
 
 // Cada figura tiene su color propio cuando se presenta (como los números).
 export const PROPIO = {circulo: 'rojo', cuadrado: 'azul', triangulo: 'amarillo', rectangulo: 'verde', estrella: 'naranja', corazon: 'rosado'};
@@ -87,6 +88,13 @@ export default {
   niveles: [
     reconocer({id: 'figuras-123', titulo: 'Círculo, cuadrado y triángulo', tramo: 1, figuras: BASICAS, intro: BASICAS, rondas: [2, 2, 3, 3, 3, 3], sticker: '🔺',
       hola: n => `¡Hola, ${n}! Hoy conoceremos las figuras. Mira.`}),
+    escucha({id: 'escucha-figuras', titulo: 'Toby escucha: figuras', tramo: 1, elementos: BASICAS, rondas: [3, 3, 3, 3, 3], sticker: '📣',
+      icono: iconoEscucha(figura('triangulo', PROPIO.triangulo)),
+      hola: n => `${n}, te muestro una figura y tú me dices cómo se llama. ¡Toby te escucha!`,
+      dibujar: f => figura(f, PROPIO[f]), pregunta: ['¿Qué figura es esta?', '¿Cómo se llama esta figura?'],
+      respuestas: f => ({circulo: ['circulo', 'redondo', 'redonda'], cuadrado: ['cuadrado', 'cuadro'], triangulo: ['triangulo']})[f],
+      confirmar: f => `Es ${nombreFigura(f)}.`, decirla: f => FIGURAS[f].m,
+      nombre: f => nombreFigura(f), pedir: f => `Toca ${nombreFigura(f)}.`, clave: f => f}),
     pintar({id: 'pintar', titulo: 'Pintar figuras', tramo: 1, figuras: BASICAS, colores: PRIMARIOS, tarros: 3, rondas: [2, 2, 3, 3, 3], sticker: '🎨',
       hola: n => `${n}, vamos a pintar. Toca un tarro de pintura y después toca la figura. Gamora mira cómo pintas.`}),
     figuraColor({id: 'figuras-colores', titulo: 'Figuras de colores', tramo: 1, figuras: BASICAS, colores: [...PRIMARIOS, 'verde'], rondas: [2, 3, 3, 3, 4, 4], sticker: '🟦',
