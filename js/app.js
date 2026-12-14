@@ -21,6 +21,7 @@ import './motor/tipos/tren.js';
 import './motor/tipos/memoria.js';
 import './motor/tipos/repartir.js';
 import './motor/tipos/escuchar.js';
+import './motor/tipos/combinar.js';
 import {formularioPerfil, puertaAdultos, zonaPadres, avisoSinVoz} from './motor/padres.js';
 import {TEMAS} from './temas/index.js';
 
@@ -94,7 +95,8 @@ function abrirMapa(T, saludar) {
     });
     path.appendChild(b);
   });
-  $('#album').innerHTML = T.niveles.map(L => d.stickers.includes(L.id) ? `<span class="sticker" aria-label="Sticker ganado">${L.sticker}</span>` : '<span class="sticker empty" aria-label="Sticker por ganar">?</span>').join('');
+  $('#album').classList.toggle('con-patio', !!T.album);
+  $('#album').innerHTML = T.album ? T.album(d) : T.niveles.map(L => d.stickers.includes(L.id) ? `<span class="sticker" aria-label="Sticker ganado">${L.sticker}</span>` : '<span class="sticker empty" aria-label="Sticker por ganar">?</span>').join('');
   const n = nombreVoz(), todos = T.niveles.every(L => d.estrellas[L.id]);
   const msg = todos ? `¡Ganaste todos los stickers de este juego, ${n}! ¿Jugamos otra vez?` : T.saludo(n);
   recordar(msg); if (saludar) { tobySaluda(); decir(msg); }
@@ -119,7 +121,7 @@ configurarJuego({
     if (idx + 1 < tema.niveles.length && desbloqueado(tema, idx + 1)) mk(ICON.next, 'Siguiente juego', null, () => iniciarNivel(tema, idx + 1));
     [...$('#r-stars').children].forEach((s, k) => setTimeout(() => { if (t === sesion.actual() && k < estrellas) { chispas(s, 6); } }, 400 + k * 250));
     await new Promise(r => setTimeout(r, 900)); if (t !== sesion.actual()) return;
-    decir(`¡Lo lograste, ${nombreVoz()}! Ganaste ${estrellas === 1 ? 'una estrella' : estrellas + ' estrellas'}. ${elogioFinal()}${nuevo ? ' ¡Y un sticker nuevo!' : ''}`, {guardar: false});
+    decir(`¡Lo lograste, ${nombreVoz()}! Ganaste ${estrellas === 1 ? 'una estrella' : estrellas + ' estrellas'}. ${elogioFinal()}${nuevo ? (tema.album ? ' ¡Y algo nuevo para el patio de Toby!' : ' ¡Y un sticker nuevo!') : ''}`, {guardar: false});
   }
 });
 

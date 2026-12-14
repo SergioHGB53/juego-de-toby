@@ -7,10 +7,12 @@ import figuras from './figuras.js';
 import secuencias from './secuencias.js';
 import comparaciones from './comparaciones.js';
 import memoria from './memoria.js';
+import junta from './junta.js';
 
 const pronto = (id, decir, tinte, tono, icono, nombre) => ({id, decir, tinte, tono, icono, nombre, niveles: []});
 
 export const TEMAS = [
+  junta,
   numeros,
   cantidad,
   secuencias,
